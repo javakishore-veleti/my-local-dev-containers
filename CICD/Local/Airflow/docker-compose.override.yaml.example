@@ -1,0 +1,35 @@
+# docker-compose.override.yaml
+#
+# This file mounts DAGs from your project repos into the Airflow container.
+# Copy this file to docker-compose.override.yaml and update the paths.
+# Docker Compose automatically merges this with docker-compose.yaml.
+#
+# docker-compose.override.yaml is gitignored — each developer configures their own.
+#
+# To add a new project's DAGs:
+#   1. Add a volume mount under BOTH airflow-webserver and airflow-scheduler
+#   2. Use a unique subdirectory under /opt/airflow/dags/ per project
+#   3. The local path should point to your project's DAGs folder (relative to this file)
+#
+# Example paths assume repos are cloned as siblings under the same parent directory:
+#   ThisLaptopGPUProjects/
+#   |-- my-local-dev-containers/        (this repo)
+#   |-- ecommerce-llm-solutions-.../    (project repo with DAGs)
+#   |-- another-project/                (future project with DAGs)
+
+version: "3.9"
+
+services:
+  airflow-webserver:
+    volumes:
+      # eCommerce LLM project DAGs
+      - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
+      # Future project DAGs (uncomment and update path)
+      # - ../../../../another-project/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/another-project
+
+  airflow-scheduler:
+    volumes:
+      # eCommerce LLM project DAGs
+      - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
+      # Future project DAGs (uncomment and update path)
+      # - ../../../../another-project/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/another-project

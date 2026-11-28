@@ -9,7 +9,6 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__WEBSERVER__SECRET_KEY: "local-dev-secret-key"
   volumes:
-    - airflow_dags:/opt/airflow/dags
     - airflow_logs:/opt/airflow/logs
     - airflow_plugins:/opt/airflow/plugins
   depends_on:
@@ -49,7 +48,6 @@ services:
     restart: unless-stopped
 
 volumes:
-  airflow_dags:
   airflow_logs:
   airflow_plugins:
 

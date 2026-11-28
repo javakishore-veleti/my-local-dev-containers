@@ -77,6 +77,8 @@ my-local-dev-containers/
 |       |       |-- docker-compose.yaml
 |       |-- Airflow/
 |           |-- docker-compose.yaml
+|           |-- docker-compose.override.yaml.example
+|           |-- docker-compose.override.yaml   # (gitignored, your local DAG mounts)
 |
 |-- package.json
 |-- README.md
@@ -92,6 +94,32 @@ my-local-dev-containers/
 | **PostgreSQL** | `postgres` | `postgres` |
 | **Airflow** | `admin` | `admin` |
 | **Elasticsearch** | — | Security disabled (single-node dev mode) |
+
+---
+
+## Mounting Airflow DAGs from Project Repos
+
+Airflow DAGs live in their respective project repos, not in this repo. To make them available to Airflow at runtime, use a `docker-compose.override.yaml`:
+
+```bash
+# 1. Copy the template
+cp CICD/Local/Airflow/docker-compose.override.yaml.example CICD/Local/Airflow/docker-compose.override.yaml
+
+# 2. Edit the file to update paths to your project DAGs folders
+
+# 3. Start Airflow — Docker Compose automatically merges the override
+npm run local:containers:airflow:start
+```
+
+Each project's DAGs are mounted into a unique subdirectory under `/opt/airflow/dags/`:
+
+```
+/opt/airflow/dags/
+|-- ecommerce-llm/        # From ecommerce-llm-solutions repo
+|-- future-project/       # From another repo (add volume mount)
+```
+
+The override file is **gitignored** — each developer configures their own local paths. The `.example` template is committed as a reference.
 
 ---
 

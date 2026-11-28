@@ -149,6 +149,9 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+# Docker Compose overrides (per-developer DAG mounts)
+docker-compose.override.yaml
+
 # Environments
 .env
 .envrc
