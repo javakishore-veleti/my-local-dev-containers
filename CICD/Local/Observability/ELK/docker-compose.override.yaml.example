@@ -1,0 +1,23 @@
+# docker-compose.override.yaml
+#
+# This file mounts Kibana dashboards (.ndjson) from your project repos.
+# Copy this file to docker-compose.override.yaml and update the paths.
+# Docker Compose automatically merges this with docker-compose.yaml.
+#
+# docker-compose.override.yaml is gitignored — each developer configures their own.
+#
+# To add a new project's dashboards:
+#   1. Add a volume mount under kibana-dashboard-import
+#   2. Mount to a unique subdirectory under /opt/kibana/dashboards/
+#   3. The import script auto-discovers all .ndjson files in all subdirectories
+#
+# Dashboard files are re-imported on every restart (overwrite=true),
+# so they always stay in sync with your project code.
+
+services:
+  kibana-dashboard-import:
+    volumes:
+      # eCommerce LLM project dashboards
+      - ../../../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/Dashboards/Kibana:/opt/kibana/dashboards/ecommerce-llm:ro
+      # Future project dashboards (uncomment and update path)
+      # - ../../../../../../another-project/Dashboards/Kibana:/opt/kibana/dashboards/another-project:ro

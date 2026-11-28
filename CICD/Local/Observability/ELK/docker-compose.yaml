@@ -33,5 +33,16 @@ services:
     depends_on:
       - elasticsearch
 
+  kibana-dashboard-import:
+    image: curlimages/curl:8.7.1
+    container_name: local-kibana-dashboard-import
+    depends_on:
+      - kibana
+    volumes:
+      - ./import-dashboards.sh:/opt/import-dashboards.sh:ro
+      - ./default-dashboards:/opt/kibana/dashboards/default:ro
+    entrypoint: ["/bin/sh", "/opt/import-dashboards.sh"]
+    restart: "no"
+
 volumes:
   elasticsearch_data:
