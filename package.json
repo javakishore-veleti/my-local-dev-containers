@@ -1,7 +1,7 @@
 {
   "name": "my-local-dev-containers",
   "version": "1.0.0",
-  "description": "Shared local Docker containers for development — PostgreSQL, Redis, Observability (OTel), ELK Stack",
+  "description": "Shared local Docker containers for development — PostgreSQL, Redis, Observability (OTel), ELK Stack, Apache Airflow",
   "homepage": "https://github.com/javakishore-veleti/my-local-dev-containers#readme",
   "bugs": {
     "url": "https://github.com/javakishore-veleti/my-local-dev-containers/issues"
@@ -22,8 +22,11 @@
     "local:containers:elk:start": "docker compose -f CICD/Local/Observability/ELK/docker-compose.yaml up -d",
     "local:containers:elk:stop": "docker compose -f CICD/Local/Observability/ELK/docker-compose.yaml down",
     "local:containers:elk:status": "docker compose -f CICD/Local/Observability/ELK/docker-compose.yaml ps",
-    "local:containers:all:start": "npm run local:containers:dbs:start && npm run local:containers:otel:start && npm run local:containers:elk:start",
-    "local:containers:all:stop": "npm run local:containers:dbs:stop && npm run local:containers:otel:stop && npm run local:containers:elk:stop",
-    "local:containers:all:status": "npm run local:containers:dbs:status && npm run local:containers:otel:status && npm run local:containers:elk:status"
+    "local:containers:airflow:start": "docker compose -f CICD/Local/Airflow/docker-compose.yaml up -d",
+    "local:containers:airflow:stop": "docker compose -f CICD/Local/Airflow/docker-compose.yaml down",
+    "local:containers:airflow:status": "docker compose -f CICD/Local/Airflow/docker-compose.yaml ps",
+    "local:containers:all:start": "npm run local:containers:dbs:start && npm run local:containers:otel:start && npm run local:containers:elk:start && npm run local:containers:airflow:start",
+    "local:containers:all:stop": "npm run local:containers:airflow:stop && npm run local:containers:elk:stop && npm run local:containers:otel:stop && npm run local:containers:dbs:stop",
+    "local:containers:all:status": "npm run local:containers:dbs:status && npm run local:containers:otel:status && npm run local:containers:elk:status && npm run local:containers:airflow:status"
   }
 }

@@ -21,12 +21,12 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 | **Elasticsearch** | `elasticsearch:8.13.0` | `9200` | Log storage and search |
 | **Logstash** | `logstash:8.13.0` | `5044`, `9600` | Log ingestion and processing |
 | **Kibana** | `kibana:8.13.0` | `5601` | Log visualization and dashboards |
+| **Airflow Webserver** | `apache/airflow:2.9.0-python3.11` | `8080` | DAG management UI (user: `admin`, password: `admin`) |
+| **Airflow Scheduler** | `apache/airflow:2.9.0-python3.11` | — | DAG execution and scheduling |
 
 ---
 
 ## Quick Start
-
-### Using npm scripts
 
 ```bash
 # Databases (PostgreSQL + Redis)
@@ -44,19 +44,15 @@ npm run local:containers:elk:start
 npm run local:containers:elk:stop
 npm run local:containers:elk:status
 
+# Apache Airflow (Webserver + Scheduler)
+npm run local:containers:airflow:start
+npm run local:containers:airflow:stop
+npm run local:containers:airflow:status
+
 # All containers
 npm run local:containers:all:start
 npm run local:containers:all:stop
 npm run local:containers:all:status
-```
-
-### Using shell scripts
-
-```bash
-cd CICD/Local
-./docker-all-up.sh       # Start everything
-./docker-all-down.sh     # Stop everything
-./docker-all-status.sh   # Check status
 ```
 
 ---
@@ -79,9 +75,8 @@ my-local-dev-containers/
 |       |   |   |-- docker-compose.yaml
 |       |   |-- ELK/
 |       |       |-- docker-compose.yaml
-|       |-- docker-all-up.sh
-|       |-- docker-all-down.sh
-|       |-- docker-all-status.sh
+|       |-- Airflow/
+|           |-- docker-compose.yaml
 |
 |-- package.json
 |-- README.md
@@ -95,6 +90,7 @@ my-local-dev-containers/
 | Service | Username | Password |
 |---------|----------|----------|
 | **PostgreSQL** | `postgres` | `postgres` |
+| **Airflow** | `admin` | `admin` |
 | **Elasticsearch** | — | Security disabled (single-node dev mode) |
 
 ---
