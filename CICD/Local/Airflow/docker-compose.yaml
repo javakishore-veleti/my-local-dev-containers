@@ -52,7 +52,3 @@ volumes:
   airflow_logs:
   airflow_plugins:
 
-networks:
-  default:
-    name: local-dev-network
-    external: true
