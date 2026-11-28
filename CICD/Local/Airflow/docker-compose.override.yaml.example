@@ -17,8 +17,6 @@
 #   |-- ecommerce-llm-solutions-.../    (project repo with DAGs)
 #   |-- another-project/                (future project with DAGs)
 
-version: "3.9"
-
 services:
   airflow-webserver:
     volumes:
