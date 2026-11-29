@@ -12,11 +12,29 @@
 #   3. The local path should point to your project's DAGs folder (relative to this file)
 #   4. Add the DAG subdirectory to PYTHONPATH so shared modules (common/) resolve
 #
-# Example paths assume repos are cloned as siblings under the same parent directory:
-#   ThisLaptopGPUProjects/
-#   |-- my-local-dev-containers/        (this repo)
-#   |-- ecommerce-llm-solutions-.../    (project repo with DAGs)
-#   |-- another-project/                (future project with DAGs)
+# ---- Source Repos ----
+#
+# This containers repo (my-local-dev-containers):
+#   https://github.com/javakishore-veleti/my-local-dev-containers
+#
+# The eCommerce LLM project repo containing FastAPI microservices and Airflow DAGs:
+#   https://github.com/javakishore-veleti/ecommerce-llm-solutions-laptop-nvidia-gpu
+#   - FastAPI services:  Middleware/API-Services/ (Auth, Customer, MasterData, Workflows)
+#   - Airflow DAGs:      Middleware/DAGS/Apache-Airflow-DAGS/
+#   - Angular portals:   Portals/Angular-Apps/
+#
+# When this repo was created, both repos were cloned as siblings under the same
+# parent directory. The relative path ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu
+# navigates from CICD/Local/Airflow/ up to the common parent and into the project repo.
+#
+# Expected directory layout after cloning both repos:
+#   <parent>/
+#   |-- my-local-dev-containers/                           (this repo)
+#   |   |-- CICD/Local/Airflow/docker-compose.override.yaml
+#   |-- ecommerce-llm-solutions-laptop-nvidia-gpu/         (project repo)
+#   |   |-- Middleware/DAGS/Apache-Airflow-DAGS/            (DAGs mounted into Airflow)
+#   |   |-- Middleware/API-Services/                        (FastAPI microservices)
+#   |-- another-project/                                   (future project with DAGs)
 
 services:
   airflow-webserver:
