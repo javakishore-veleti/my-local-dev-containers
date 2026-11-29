@@ -10,6 +10,24 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 
 ---
 
+## Table of Contents
+
+- [Containers](#containers)
+- [Quick Start](#quick-start)
+- [Directory Structure](#directory-structure)
+- [Default Credentials](#default-credentials)
+- [LLM Infrastructure](#llm-infrastructure)
+  - [Inference Engines](#inference-engines)
+  - [Open-Source Models](#open-source-models)
+  - [Host Model Storage](#host-model-storage)
+  - [Setup](#setup)
+  - [Model Management](#model-management)
+- [Mounting Airflow DAGs from Project Repos](#mounting-airflow-dags-from-project-repos)
+- [Used By](#used-by)
+- [License](#license)
+
+---
+
 ## Containers
 
 | Container | Image | Port(s) | Purpose |
