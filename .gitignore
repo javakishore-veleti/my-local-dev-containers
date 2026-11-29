@@ -153,7 +153,9 @@ activemq-data/
 reports/
 
 # Docker Compose overrides (per-developer DAG mounts)
-docker-compose.override.yaml
+# Note: docker-compose.override.yaml uses relative paths and is safe to commit.
+# If a developer needs local-only overrides, use docker-compose.local.yaml instead.
+# docker-compose.override.yaml
 
 # Environments
 .env

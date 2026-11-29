@@ -278,3 +278,12 @@ EOF
 
 echo "Status report generated: $REPORT_FILE"
 echo "  Running: $RUNNING / $TOTAL | Stopped: $STOPPED | Not found: $NOT_FOUND"
+
+# Auto-open in browser
+if command -v start &>/dev/null; then
+  start "" "$REPORT_FILE"
+elif command -v xdg-open &>/dev/null; then
+  xdg-open "$REPORT_FILE"
+elif command -v open &>/dev/null; then
+  open "$REPORT_FILE"
+fi
