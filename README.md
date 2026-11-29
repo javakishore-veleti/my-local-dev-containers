@@ -52,56 +52,42 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 
 ## Command Reference
 
+All commands follow the pattern: `npm run local:containers:<group>:<action>`
+
+Actions: `start` (launch containers), `stop` (stop + remove volumes), `status` (check running state)
+
 ### Container Management
 
-| Command | What It Does | When to Use |
-|---------|-------------|-------------|
-| `npm run local:containers:dbs:start` | Start PostgreSQL + Redis | Need databases for app development |
-| `npm run local:containers:dbs:stop` | Stop PostgreSQL + Redis and remove volumes | Done with databases |
-| `npm run local:containers:dbs:status` | Show PostgreSQL + Redis container status | Check if databases are running |
-| `npm run local:containers:otel:start` | Start Jaeger + Prometheus | Need distributed tracing or metrics |
-| `npm run local:containers:otel:stop` | Stop Jaeger + Prometheus and remove volumes | Done with observability |
-| `npm run local:containers:otel:status` | Show Jaeger + Prometheus container status | Check if observability is running |
-| `npm run local:containers:elk:start` | Start Elasticsearch + Logstash + Kibana | Need log aggregation and search |
-| `npm run local:containers:elk:stop` | Stop ELK stack and remove volumes | Done with logging |
-| `npm run local:containers:elk:status` | Show ELK stack container status | Check if ELK is running |
-| `npm run local:containers:airflow:start` | Start Airflow Webserver + Scheduler | Need DAG orchestration |
-| `npm run local:containers:airflow:stop` | Stop Airflow and remove volumes | Done with Airflow |
-| `npm run local:containers:airflow:status` | Show Airflow container status | Check if Airflow is running |
-| `npm run local:containers:vectordbs:all:start` | Start ChromaDB + Milvus | Need vector databases for embeddings |
-| `npm run local:containers:vectordbs:all:stop` | Stop ChromaDB + Milvus and remove volumes | Done with vector databases |
-| `npm run local:containers:vectordbs:all:status` | Show ChromaDB + Milvus container status | Check if vector DBs are running |
-| `npm run local:containers:ollama:start` | Start Ollama LLM server with GPU | Need local LLM inference |
-| `npm run local:containers:ollama:stop` | Stop Ollama and remove volumes | Done with LLM inference |
-| `npm run local:containers:ollama:status` | Show Ollama container status | Check if Ollama is running |
-| `npm run local:containers:all:start` | Start all core containers (DBs, OTel, ELK, Airflow) | Full dev environment startup |
-| `npm run local:containers:all:stop` | Stop all core containers and remove volumes | Full dev environment shutdown |
-| `npm run local:containers:all:status` | Show all core container statuses | Quick health check |
+| Group | Command Prefix | Containers | When to Use |
+|-------|---------------|------------|-------------|
+| **Databases** | `npm run local:containers:dbs:` | PostgreSQL + Redis | App development with relational DB or caching |
+| **Observability** | `npm run local:containers:otel:` | Jaeger + Prometheus | Distributed tracing or metrics |
+| **ELK Stack** | `npm run local:containers:elk:` | Elasticsearch + Logstash + Kibana | Log aggregation and search |
+| **Airflow** | `npm run local:containers:airflow:` | Webserver + Scheduler | DAG orchestration |
+| **Vector DBs** | `npm run local:containers:vectordbs:all:` | ChromaDB + Milvus | Embedding storage and similarity search |
+| **Ollama** | `npm run local:containers:ollama:` | Ollama LLM server (GPU) | Local LLM inference |
+| **All Core** | `npm run local:containers:all:` | DBs + OTel + ELK + Airflow | Full dev environment (excludes Vector DBs and Ollama) |
 
-> **Note:** `all` commands exclude Vector DBs and Ollama — start those separately when needed. All `stop` commands use `docker compose down -v` which **removes named volumes**.
+> All `stop` commands use `docker compose down -v` which **removes named volumes**.
 
 ### LLM Model Downloads
 
-Ollama container must be running before using these commands.
+Ollama container must be running. Each model supports three actions: `start` (download), `status` (info), `purge` (remove).
 
-| Command | What It Does | When to Use |
-|---------|-------------|-------------|
-| `npm run local:containers:llm-models:downloads:mistral:7b:start` | Download Mistral 7B | Need Mistral for inference |
-| `npm run local:containers:llm-models:downloads:mistral:7b:status` | Show Mistral 7B model info | Check if Mistral is downloaded |
-| `npm run local:containers:llm-models:downloads:mistral:7b:purge` | Remove Mistral 7B | Free up disk space |
-| `npm run local:containers:llm-models:downloads:deepseek:r1-7b:start` | Download DeepSeek R1 7B | Need DeepSeek for inference |
-| `npm run local:containers:llm-models:downloads:deepseek:r1-7b:status` | Show DeepSeek R1 7B model info | Check if DeepSeek is downloaded |
-| `npm run local:containers:llm-models:downloads:deepseek:r1-7b:purge` | Remove DeepSeek R1 7B | Free up disk space |
-| `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start` | Download Llama 3.1 8B | Need Llama for inference |
-| `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:status` | Show Llama 3.1 8B model info | Check if Llama is downloaded |
-| `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:purge` | Remove Llama 3.1 8B | Free up disk space |
-| `npm run local:containers:llm-models:downloads:qwen:2.5-7b:start` | Download Qwen 2.5 7B | Need Qwen for inference |
-| `npm run local:containers:llm-models:downloads:qwen:2.5-7b:status` | Show Qwen 2.5 7B model info | Check if Qwen is downloaded |
-| `npm run local:containers:llm-models:downloads:qwen:2.5-7b:purge` | Remove Qwen 2.5 7B | Free up disk space |
-| `npm run local:containers:llm-models:downloads:all:start` | Download all 4 models | First-time setup |
-| `npm run local:containers:llm-models:downloads:all:status` | List all downloaded models | See what's available |
-| `npm run local:containers:llm-models:downloads:all:purge` | Remove all models | Clean slate |
-| `npm run local:containers:llm-models:downloads:overall-status` | Generate HTML infrastructure dashboard | Visual status overview |
+| Model | Command Prefix |
+|-------|---------------|
+| **Mistral 7B** | `npm run local:containers:llm-models:downloads:mistral:7b:` |
+| **DeepSeek R1 7B** | `npm run local:containers:llm-models:downloads:deepseek:r1-7b:` |
+| **Llama 3.1 8B** | `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:` |
+| **Qwen 2.5 7B** | `npm run local:containers:llm-models:downloads:qwen:2.5-7b:` |
+| **All Models** | `npm run local:containers:llm-models:downloads:all:` |
+
+| Command | What It Does |
+|---------|-------------|
+| `npm run local:containers:llm-models:downloads:all:start` | Download all 4 models at once |
+| `npm run local:containers:llm-models:downloads:all:status` | List all downloaded models |
+| `npm run local:containers:llm-models:downloads:all:purge` | Remove all models |
+| `npm run local:containers:llm-models:downloads:overall-status` | Generate HTML infrastructure dashboard |
 
 ---
 
