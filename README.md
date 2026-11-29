@@ -14,8 +14,12 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 
 - [Containers](#containers)
 - [Command Reference](#command-reference)
-  - [Container Management](#container-management)
-  - [LLM Model Downloads](#llm-model-downloads)
+  - [Start Containers](#start-containers)
+  - [Stop Containers](#stop-containers)
+  - [Check Status](#check-status)
+  - [LLM Models — Download](#llm-models--download)
+  - [LLM Models — Purge](#llm-models--purge)
+  - [LLM Models — Info](#llm-models--info)
 - [Directory Structure](#directory-structure)
 - [Default Credentials](#default-credentials)
 - [LLM Infrastructure](#llm-infrastructure)
@@ -52,42 +56,114 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 
 ## Command Reference
 
-All commands follow the pattern: `npm run local:containers:<group>:<action>`
-
-Actions: `start` (launch containers), `stop` (stop + remove volumes), `status` (check running state)
-
-### Container Management
-
-| Group | Command Prefix | Containers | When to Use |
-|-------|---------------|------------|-------------|
-| **Databases** | `npm run local:containers:dbs:` | PostgreSQL + Redis | App development with relational DB or caching |
-| **Observability** | `npm run local:containers:otel:` | Jaeger + Prometheus | Distributed tracing or metrics |
-| **ELK Stack** | `npm run local:containers:elk:` | Elasticsearch + Logstash + Kibana | Log aggregation and search |
-| **Airflow** | `npm run local:containers:airflow:` | Webserver + Scheduler | DAG orchestration |
-| **Vector DBs** | `npm run local:containers:vectordbs:all:` | ChromaDB + Milvus | Embedding storage and similarity search |
-| **Ollama** | `npm run local:containers:ollama:` | Ollama LLM server (GPU) | Local LLM inference |
-| **All Core** | `npm run local:containers:all:` | DBs + OTel + ELK + Airflow | Full dev environment (excludes Vector DBs and Ollama) |
-
 > All `stop` commands use `docker compose down -v` which **removes named volumes**.
 
-### LLM Model Downloads
+### Start Containers
 
-Ollama container must be running. Each model supports three actions: `start` (download), `status` (info), `purge` (remove).
+Start everything at once, or pick individual groups below.
 
-| Model | Command Prefix |
-|-------|---------------|
-| **Mistral 7B** | `npm run local:containers:llm-models:downloads:mistral:7b:` |
-| **DeepSeek R1 7B** | `npm run local:containers:llm-models:downloads:deepseek:r1-7b:` |
-| **Llama 3.1 8B** | `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:` |
-| **Qwen 2.5 7B** | `npm run local:containers:llm-models:downloads:qwen:2.5-7b:` |
-| **All Models** | `npm run local:containers:llm-models:downloads:all:` |
+| What it starts | Command |
+|----------------|---------|
+| **All Core — DBs + OTel + ELK + Airflow** | `npm run local:containers:all:start` |
 
-| Command | What It Does |
-|---------|-------------|
-| `npm run local:containers:llm-models:downloads:all:start` | Download all 4 models at once |
-| `npm run local:containers:llm-models:downloads:all:status` | List all downloaded models |
-| `npm run local:containers:llm-models:downloads:all:purge` | Remove all models |
-| `npm run local:containers:llm-models:downloads:overall-status` | Generate HTML infrastructure dashboard |
+<details>
+<summary>Optional — start individually</summary>
+
+| Group | Command |
+|-------|---------|
+| Databases (PostgreSQL + Redis) | `npm run local:containers:dbs:start` |
+| Observability (Jaeger + Prometheus) | `npm run local:containers:otel:start` |
+| ELK Stack (Elasticsearch + Logstash + Kibana) | `npm run local:containers:elk:start` |
+| Airflow (Webserver + Scheduler) | `npm run local:containers:airflow:start` |
+| Vector DBs (ChromaDB + Milvus) | `npm run local:containers:vectordbs:all:start` |
+| Ollama LLM Server (GPU) | `npm run local:containers:ollama:start` |
+
+</details>
+
+### Stop Containers
+
+| What it stops | Command |
+|---------------|---------|
+| **All Core — DBs + OTel + ELK + Airflow** | `npm run local:containers:all:stop` |
+
+<details>
+<summary>Optional — stop individually</summary>
+
+| Group | Command |
+|-------|---------|
+| Databases | `npm run local:containers:dbs:stop` |
+| Observability | `npm run local:containers:otel:stop` |
+| ELK Stack | `npm run local:containers:elk:stop` |
+| Airflow | `npm run local:containers:airflow:stop` |
+| Vector DBs | `npm run local:containers:vectordbs:all:stop` |
+| Ollama | `npm run local:containers:ollama:stop` |
+
+</details>
+
+### Check Status
+
+| What it checks | Command |
+|----------------|---------|
+| **All Core — DBs + OTel + ELK + Airflow** | `npm run local:containers:all:status` |
+
+<details>
+<summary>Optional — check individually</summary>
+
+| Group | Command |
+|-------|---------|
+| Databases | `npm run local:containers:dbs:status` |
+| Observability | `npm run local:containers:otel:status` |
+| ELK Stack | `npm run local:containers:elk:status` |
+| Airflow | `npm run local:containers:airflow:status` |
+| Vector DBs | `npm run local:containers:vectordbs:all:status` |
+| Ollama | `npm run local:containers:ollama:status` |
+
+</details>
+
+### LLM Models — Download
+
+Ollama container must be running first.
+
+| What it downloads | Command |
+|-------------------|---------|
+| **All Models — Mistral + DeepSeek + Llama + Qwen** | `npm run local:containers:llm-models:downloads:all:start` |
+
+<details>
+<summary>Optional — download individually</summary>
+
+| Model | Command |
+|-------|---------|
+| Mistral 7B | `npm run local:containers:llm-models:downloads:mistral:7b:start` |
+| DeepSeek R1 7B | `npm run local:containers:llm-models:downloads:deepseek:r1-7b:start` |
+| Llama 3.1 8B | `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start` |
+| Qwen 2.5 7B | `npm run local:containers:llm-models:downloads:qwen:2.5-7b:start` |
+
+</details>
+
+### LLM Models — Purge
+
+| What it removes | Command |
+|-----------------|---------|
+| **All Models** | `npm run local:containers:llm-models:downloads:all:purge` |
+
+<details>
+<summary>Optional — purge individually</summary>
+
+| Model | Command |
+|-------|---------|
+| Mistral 7B | `npm run local:containers:llm-models:downloads:mistral:7b:purge` |
+| DeepSeek R1 7B | `npm run local:containers:llm-models:downloads:deepseek:r1-7b:purge` |
+| Llama 3.1 8B | `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:purge` |
+| Qwen 2.5 7B | `npm run local:containers:llm-models:downloads:qwen:2.5-7b:purge` |
+
+</details>
+
+### LLM Models — Info
+
+| What it does | Command |
+|--------------|---------|
+| List all downloaded models | `npm run local:containers:llm-models:downloads:all:status` |
+| Generate HTML infrastructure dashboard | `npm run local:containers:llm-models:downloads:overall-status` |
 
 ---
 
