@@ -27,6 +27,7 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 | **Milvus** | `milvusdb/milvus:v2.4.4` | `19530`, `9091` | Vector database (user: `root`, password: `admin`) |
 | **Milvus etcd** | `quay.io/coreos/etcd:v3.5.18` | — | Metadata store for Milvus |
 | **Milvus MinIO** | `minio/minio` | `9001` | Object storage for Milvus (user: `minioadmin`, password: `minioadmin`) |
+| **Ollama** | `ollama/ollama:latest` | `11434` | LLM inference server with GPU passthrough |
 
 ---
 
@@ -58,7 +59,12 @@ npm run local:containers:vectordbs:all:start
 npm run local:containers:vectordbs:all:stop
 npm run local:containers:vectordbs:all:status
 
-# All containers (excludes Vector DBs)
+# Ollama LLM Server — not included in "all" by default
+npm run local:containers:ollama:start
+npm run local:containers:ollama:stop
+npm run local:containers:ollama:status
+
+# All containers (excludes Vector DBs and Ollama)
 npm run local:containers:all:start
 npm run local:containers:all:stop
 npm run local:containers:all:status
@@ -89,6 +95,10 @@ my-local-dev-containers/
 |       |   |   |-- docker-compose.yaml
 |       |   |-- Milvus/
 |       |       |-- docker-compose.yaml
+|       |-- Ollama/
+|       |   |-- docker-compose.yaml
+|       |   |-- .env.example             # Copy to .env, set your models path
+|       |   |-- generate-status-report.sh
 |       |-- Airflow/
 |           |-- docker-compose.yaml
 |           |-- docker-compose.override.yaml.example
@@ -111,6 +121,71 @@ my-local-dev-containers/
 | **Milvus** | `root` | `admin` |
 | **Milvus MinIO** | `minioadmin` | `minioadmin` |
 | **Elasticsearch** | — | Security disabled (single-node dev mode) |
+
+---
+
+## Ollama LLM Model Management
+
+Ollama runs as a Docker container with NVIDIA GPU passthrough. Models are stored on the host filesystem (just data files, no software install).
+
+**Setup:**
+
+```bash
+# 1. Copy the env template and update the models path
+cp CICD/Local/Ollama/.env.example CICD/Local/Ollama/.env
+
+# 2. Start the Ollama container
+npm run local:containers:ollama:start
+
+# 3. Download models (Ollama container must be running)
+npm run local:containers:llm-models:downloads:mistral:7b:start
+npm run local:containers:llm-models:downloads:deepseek:r1-7b:start
+npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start
+npm run local:containers:llm-models:downloads:qwen:2.5-7b:start
+
+# Or download all at once
+npm run local:containers:llm-models:downloads:all:start
+```
+
+**Model Management:**
+
+```bash
+# Check individual model status
+npm run local:containers:llm-models:downloads:mistral:7b:status
+
+# List all downloaded models
+npm run local:containers:llm-models:downloads:all:status
+
+# Remove a model
+npm run local:containers:llm-models:downloads:mistral:7b:purge
+
+# Remove all models
+npm run local:containers:llm-models:downloads:all:purge
+
+# Generate HTML status report
+npm run local:containers:llm-models:downloads:overall-status
+# Report saved to: CICD/Local/Ollama/reports/model-status.html
+```
+
+**Planned Models:**
+
+| Provider | Model | Ollama Tag | Parameters | Est. Size |
+|----------|-------|------------|------------|-----------|
+| Mistral AI | Mistral 7B | `mistral:7b` | 7B | ~4.1GB |
+| DeepSeek | DeepSeek R1 7B | `deepseek-r1:7b` | 7B | ~4.7GB |
+| Meta | Llama 3.1 8B | `llama3.1:8b` | 8B | ~4.7GB |
+| Alibaba / Qwen | Qwen 2.5 7B | `qwen2.5:7b` | 7B | ~4.7GB |
+
+**Host folder structure:**
+
+```
+~/runtime_data/AI_Downloads/OpenSourceModels/
+|-- Ollama/              # Mounted into container, Ollama manages internally
+|-- HuggingFace/         # Raw model files for llama.cpp, vLLM, fine-tuning
+    |-- Mistral/
+    |-- DeepSeek/
+    |-- Meta/
+```
 
 ---
 

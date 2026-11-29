@@ -36,7 +36,17 @@ npm run local:containers:vectordbs:all:start
 npm run local:containers:vectordbs:all:stop
 npm run local:containers:vectordbs:all:status
 
-# All containers (excludes Vector DBs)
+# Ollama LLM Server — NOT included in "all" commands
+npm run local:containers:ollama:start
+npm run local:containers:ollama:stop
+npm run local:containers:ollama:status
+
+# LLM Model Downloads (Ollama container must be running)
+npm run local:containers:llm-models:downloads:<provider>:<model>:start|status|purge
+npm run local:containers:llm-models:downloads:all:start|status|purge
+npm run local:containers:llm-models:downloads:overall-status   # generates HTML report
+
+# All containers (excludes Vector DBs and Ollama)
 npm run local:containers:all:start
 npm run local:containers:all:stop
 npm run local:containers:all:status
@@ -52,6 +62,9 @@ Note: `stop` commands use `docker compose down -v`, which **removes named volume
 - PostgreSQL uses the `pgvector/pgvector:pg16` image with the `vector` extension auto-enabled on all databases via `create-databases.sql`.
 - Airflow connects to the shared PostgreSQL container (`local-postgres`) for its metadata DB, using the `airflow` database created by `CICD/Local/Postgres/init/create-databases.sql`.
 - Vector DBs live under `CICD/Local/VectorDBs/` and are **not** started by the `all` commands — use the `vectordbs:all` scripts explicitly.
+- Ollama runs with NVIDIA GPU passthrough. Models are stored on the host filesystem (configured via `CICD/Local/Ollama/.env`), mounted into the container. Models are data files, not software installs.
+- LLM model scripts use `docker exec` against the running Ollama container. The container must be started before downloading/managing models.
+- `overall-status` script generates an HTML report at `CICD/Local/Ollama/reports/model-status.html`.
 - Airflow DAGs are mounted from external project repos via `docker-compose.override.yaml` (gitignored). The `.example` template shows the pattern. DAGs mount into subdirectories under `/opt/airflow/dags/`.
 - ELK includes a one-shot `kibana-dashboard-import` container that auto-imports default dashboards via `import-dashboards.sh`.
 
@@ -72,6 +85,7 @@ Note: `stop` commands use `docker compose down -v`, which **removes named volume
 | Milvus (gRPC) | 19530 |
 | Milvus (HTTP) | 9091 |
 | Milvus MinIO Console | 9001 |
+| Ollama | 11434 |
 
 ## Conventions
 
