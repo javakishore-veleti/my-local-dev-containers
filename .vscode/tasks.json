@@ -149,6 +149,13 @@
       "presentation": { "reveal": "always", "panel": "shared" }
     },
     {
+      "label": "All Core: Status Report (HTML)",
+      "type": "shell",
+      "command": "npm run local:containers:all:status-report-html",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
       "label": "LLM Models: Download All",
       "type": "shell",
       "command": "npm run local:containers:llm-models:downloads:all:start",

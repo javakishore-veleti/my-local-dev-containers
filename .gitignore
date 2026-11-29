@@ -149,6 +149,9 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+# Generated status reports (timestamped, not committed)
+reports/
+
 # Docker Compose overrides (per-developer DAG mounts)
 docker-compose.override.yaml
 

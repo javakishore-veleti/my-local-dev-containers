@@ -105,6 +105,9 @@ Start everything at once, or pick individual groups below.
 | What it checks | Command |
 |----------------|---------|
 | **All Core — DBs + OTel + ELK + Airflow** | `npm run local:containers:all:status` |
+| **Generate HTML status report** (all containers, timestamped) | `npm run local:containers:all:status-report-html` |
+
+Reports are saved to `reports/status/status-YYYY-MM-DD-HH-MM-SS.html` (gitignored).
 
 <details>
 <summary>Optional — check individually</summary>
