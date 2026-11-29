@@ -1,14 +1,14 @@
 #!/bin/bash
 # Generates an HTML status report for all planned LLM models
 
-REPORT_DIR="CICD/Local/Ollama/reports"
+REPORT_DIR="CICD/Local/LLM-OpenSource/Ollama/reports"
 REPORT_FILE="$REPORT_DIR/model-status.html"
 mkdir -p "$REPORT_DIR"
 
 # Load .env for display
 MODELS_PATH="Not configured"
-if [ -f "CICD/Local/Ollama/.env" ]; then
-  source CICD/Local/Ollama/.env
+if [ -f "CICD/Local/LLM-OpenSource/Ollama/.env" ]; then
+  source CICD/Local/LLM-OpenSource/Ollama/.env
   MODELS_PATH="${OLLAMA_MODELS_PATH}"
 fi
 

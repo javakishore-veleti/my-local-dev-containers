@@ -95,10 +95,11 @@ my-local-dev-containers/
 |       |   |   |-- docker-compose.yaml
 |       |   |-- Milvus/
 |       |       |-- docker-compose.yaml
-|       |-- Ollama/
-|       |   |-- docker-compose.yaml
-|       |   |-- .env.example             # Copy to .env, set your models path
-|       |   |-- generate-status-report.sh
+|       |-- LLM-OpenSource/
+|       |   |-- Ollama/
+|       |       |-- docker-compose.yaml
+|       |       |-- .env.example         # Copy to .env, set your models path
+|       |       |-- generate-status-report.sh
 |       |-- Airflow/
 |           |-- docker-compose.yaml
 |           |-- docker-compose.override.yaml.example
@@ -132,7 +133,7 @@ Ollama runs as a Docker container with NVIDIA GPU passthrough. Models are stored
 
 ```bash
 # 1. Copy the env template and update the models path
-cp CICD/Local/Ollama/.env.example CICD/Local/Ollama/.env
+cp CICD/Local/LLM-OpenSource/Ollama/.env.example CICD/Local/LLM-OpenSource/Ollama/.env
 
 # 2. Start the Ollama container
 npm run local:containers:ollama:start
@@ -164,7 +165,7 @@ npm run local:containers:llm-models:downloads:all:purge
 
 # Generate HTML status report
 npm run local:containers:llm-models:downloads:overall-status
-# Report saved to: CICD/Local/Ollama/reports/model-status.html
+# Report saved to: CICD/Local/LLM-OpenSource/Ollama/reports/model-status.html
 ```
 
 **Planned Models:**
