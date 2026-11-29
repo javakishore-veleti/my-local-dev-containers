@@ -25,6 +25,25 @@ CONTAINERS=(
   "local-ollama|Ollama|11434|LLM"
 )
 
+# Services with web UIs: name|label|port|url_path|username|password
+WEB_SERVICES=(
+  "local-jaeger|Jaeger UI|16686|/|—|—"
+  "local-prometheus|Prometheus|9090|/|—|—"
+  "local-elasticsearch|Elasticsearch API|9200|/|—|— (security disabled)"
+  "local-kibana|Kibana|5601|/|—|—"
+  "local-airflow-webserver|Airflow|8080|/|admin|admin"
+  "local-chromadb|ChromaDB API|8000|/api/v1/heartbeat|admin|admin"
+  "local-milvus-minio|Milvus MinIO Console|9001|/|minioadmin|minioadmin"
+  "local-ollama|Ollama API|11434|/api/tags|—|—"
+)
+
+# Non-web services with credentials
+DB_SERVICES=(
+  "local-postgres|PostgreSQL|5432|postgres|postgres"
+  "local-redis|Redis|6379|—|— (no auth)"
+  "local-milvus|Milvus gRPC|19530|root|admin"
+)
+
 check_container() {
   local name="$1"
   local running
@@ -77,6 +96,55 @@ for entry in "${CONTAINERS[@]}"; do
 "
 done
 
+# Build web service links rows
+WEB_ROWS=""
+for entry in "${WEB_SERVICES[@]}"; do
+  IFS='|' read -r name label port path user pass <<< "$entry"
+  status=$(check_container "$name")
+  url="http://localhost:${port}${path}"
+
+  if [ "$status" = "Running" ]; then
+    link="<a href=\"${url}\" target=\"_blank\">${url}</a>"
+    badge_class="running"
+  else
+    link="<span class=\"link-disabled\">${url}</span>"
+    badge_class="not-found"
+  fi
+
+  WEB_ROWS="${WEB_ROWS}          <tr>
+            <td>${label}</td>
+            <td>${link}</td>
+            <td><span class=\"badge ${badge_class}\">${status}</span></td>
+            <td>${user}</td>
+            <td>${pass}</td>
+          </tr>
+"
+done
+
+# Build DB/non-web credentials rows
+DB_ROWS=""
+for entry in "${DB_SERVICES[@]}"; do
+  IFS='|' read -r name label port user pass <<< "$entry"
+  status=$(check_container "$name")
+
+  if [ "$status" = "Running" ]; then
+    badge_class="running"
+  elif [ "$status" = "Stopped" ]; then
+    badge_class="stopped"
+  else
+    badge_class="not-found"
+  fi
+
+  DB_ROWS="${DB_ROWS}          <tr>
+            <td>${label}</td>
+            <td>${port}</td>
+            <td><span class=\"badge ${badge_class}\">${status}</span></td>
+            <td>${user}</td>
+            <td>${pass}</td>
+          </tr>
+"
+done
+
 cat > "$REPORT_FILE" << EOF
 <!DOCTYPE html>
 <html lang="en">
@@ -99,7 +167,10 @@ cat > "$REPORT_FILE" << EOF
     .stat-value.red { color: #8b1a1a; }
 
     .section { background: #faf8f5; border: 1px solid #d6d0c8; border-left: 4px solid #8b7355; border-radius: 10px; padding: 24px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .section-title { font-size: 17px; font-weight: 600; color: #1a1816; margin-bottom: 14px; }
+    .section.links { border-left-color: #2e6b9e; }
+    .section.creds { border-left-color: #7c5c1a; }
+    .section-title { font-size: 17px; font-weight: 600; color: #1a1816; margin-bottom: 4px; }
+    .section-desc { font-size: 13px; color: #78716c; margin-bottom: 14px; }
 
     table { width: 100%; border-collapse: collapse; border: 1px solid #d6d0c8; border-radius: 8px; overflow: hidden; }
     th { background: #ede9e1; padding: 11px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #57534e; border-bottom: 1px solid #d6d0c8; border-right: 1px solid #d6d0c8; }
@@ -107,6 +178,10 @@ cat > "$REPORT_FILE" << EOF
     td { padding: 11px 14px; border-top: 1px solid #e0dbd4; border-right: 1px solid #e0dbd4; font-size: 14px; color: #2d2a26; }
     td:last-child { border-right: none; }
     tr:hover td { background: #f3efe9; }
+
+    a { color: #2e6b9e; text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .link-disabled { color: #a8a29e; }
 
     .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
     .badge.running { background: #d5f0db; color: #1a5c2a; }
@@ -154,6 +229,42 @@ cat > "$REPORT_FILE" << EOF
         </thead>
         <tbody>
 ${ROWS}        </tbody>
+      </table>
+    </div>
+
+    <div class="section links">
+      <h2 class="section-title">Service Links</h2>
+      <p class="section-desc">Click to open in browser. Links are active only when the container is running.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>URL</th>
+            <th>Status</th>
+            <th>Username</th>
+            <th>Password</th>
+          </tr>
+        </thead>
+        <tbody>
+${WEB_ROWS}        </tbody>
+      </table>
+    </div>
+
+    <div class="section creds">
+      <h2 class="section-title">Database &amp; API Credentials</h2>
+      <p class="section-desc">Non-browser services. Connect via CLI or application code.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Port</th>
+            <th>Status</th>
+            <th>Username</th>
+            <th>Password</th>
+          </tr>
+        </thead>
+        <tbody>
+${DB_ROWS}        </tbody>
       </table>
     </div>
 

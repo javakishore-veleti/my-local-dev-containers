@@ -107,7 +107,10 @@ Start everything at once, or pick individual groups below.
 | **All Core — DBs + OTel + ELK + Airflow** | `npm run local:containers:all:status` |
 | **Generate HTML status report** (all containers, timestamped) | `npm run local:containers:all:status-report-html` |
 
-Reports are saved to `reports/status/status-YYYY-MM-DD-HH-MM-SS.html` (gitignored).
+Reports are saved to `reports/status/status-YYYY-MM-DD-HH-MM-SS.html` (gitignored). Each report includes:
+- Container status (running/stopped/not found) with start times
+- Clickable service links (Jaeger, Prometheus, Kibana, Airflow, MinIO, etc.)
+- Default credentials for all services (from docker-compose configs)
 
 <details>
 <summary>Optional — check individually</summary>
