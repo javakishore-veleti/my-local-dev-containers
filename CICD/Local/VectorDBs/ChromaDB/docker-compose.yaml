@@ -1,0 +1,15 @@
+services:
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: local-chromadb
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      CHROMA_SERVER_AUTHN_CREDENTIALS: "admin:admin"
+      CHROMA_SERVER_AUTHN_PROVIDER: "chromadb.auth.basic_authn.BasicAuthenticationServerProvider"
+    volumes:
+      - chromadb_data:/chroma/chroma
+
+volumes:
+  chromadb_data:

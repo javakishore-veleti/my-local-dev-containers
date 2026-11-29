@@ -14,7 +14,7 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 
 | Container | Image | Port(s) | Purpose |
 |-----------|-------|---------|---------|
-| **PostgreSQL** | `postgres:16-alpine` | `5432` | Relational database (user: `postgres`, password: `postgres`) |
+| **PostgreSQL + pgVector** | `pgvector/pgvector:pg16` | `5432` | Relational database with vector search (user: `postgres`, password: `postgres`) |
 | **Redis** | `redis:7-alpine` | `6379` | Caching, sessions, rate limiting |
 | **Jaeger** | `jaegertracing/all-in-one:1.54` | `16686`, `4317`, `4318` | Distributed tracing (OpenTelemetry) |
 | **Prometheus** | `prom/prometheus:v2.51.0` | `9090` | Metrics collection and monitoring |
@@ -23,6 +23,7 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 | **Kibana** | `kibana:8.13.0` | `5601` | Log visualization and dashboards |
 | **Airflow Webserver** | `apache/airflow:2.9.0-python3.11` | `8080` | DAG management UI (user: `admin`, password: `admin`) |
 | **Airflow Scheduler** | `apache/airflow:2.9.0-python3.11` | — | DAG execution and scheduling |
+| **ChromaDB** | `chromadb/chroma:latest` | `8000` | Vector database (user: `admin`, password: `admin`) |
 
 ---
 
@@ -49,7 +50,12 @@ npm run local:containers:airflow:start
 npm run local:containers:airflow:stop
 npm run local:containers:airflow:status
 
-# All containers
+# Vector DBs (ChromaDB) — not included in "all" by default
+npm run local:containers:vectordbs:all:start
+npm run local:containers:vectordbs:all:stop
+npm run local:containers:vectordbs:all:status
+
+# All containers (excludes Vector DBs)
 npm run local:containers:all:start
 npm run local:containers:all:stop
 npm run local:containers:all:status
@@ -75,6 +81,9 @@ my-local-dev-containers/
 |       |   |   |-- docker-compose.yaml
 |       |   |-- ELK/
 |       |       |-- docker-compose.yaml
+|       |-- VectorDBs/
+|       |   |-- ChromaDB/
+|       |       |-- docker-compose.yaml
 |       |-- Airflow/
 |           |-- docker-compose.yaml
 |           |-- docker-compose.override.yaml.example
@@ -93,6 +102,7 @@ my-local-dev-containers/
 |---------|----------|----------|
 | **PostgreSQL** | `postgres` | `postgres` |
 | **Airflow** | `admin` | `admin` |
+| **ChromaDB** | `admin` | `admin` |
 | **Elasticsearch** | — | Security disabled (single-node dev mode) |
 
 ---

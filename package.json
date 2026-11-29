@@ -25,6 +25,9 @@
     "local:containers:airflow:start": "docker compose -p my-local-dev-containers -f CICD/Local/Airflow/docker-compose.yaml up -d",
     "local:containers:airflow:stop": "docker compose -p my-local-dev-containers -f CICD/Local/Airflow/docker-compose.yaml down -v",
     "local:containers:airflow:status": "docker compose -p my-local-dev-containers -f CICD/Local/Airflow/docker-compose.yaml ps",
+    "local:containers:vectordbs:all:start": "docker compose -p my-local-dev-containers -f CICD/Local/VectorDBs/ChromaDB/docker-compose.yaml up -d",
+    "local:containers:vectordbs:all:stop": "docker compose -p my-local-dev-containers -f CICD/Local/VectorDBs/ChromaDB/docker-compose.yaml down -v",
+    "local:containers:vectordbs:all:status": "docker compose -p my-local-dev-containers -f CICD/Local/VectorDBs/ChromaDB/docker-compose.yaml ps",
     "local:containers:all:start": "npm run local:containers:dbs:start && npm run local:containers:otel:start && npm run local:containers:elk:start && npm run local:containers:airflow:start",
     "local:containers:all:stop": "npm run local:containers:airflow:stop && npm run local:containers:elk:stop && npm run local:containers:otel:stop && npm run local:containers:dbs:stop",
     "local:containers:all:status": "npm run local:containers:dbs:status && npm run local:containers:otel:status && npm run local:containers:elk:status && npm run local:containers:airflow:status"

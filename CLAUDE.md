@@ -1,0 +1,78 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Purpose
+
+Shared local Docker infrastructure for development. All AI and microservice projects (e.g., ecommerce-llm-solutions) connect to these containers instead of running their own, avoiding port conflicts and duplication.
+
+## Commands
+
+All commands use `npm run` and operate via Docker Compose with project name `my-local-dev-containers`:
+
+```bash
+# Databases (PostgreSQL + Redis)
+npm run local:containers:dbs:start
+npm run local:containers:dbs:stop
+npm run local:containers:dbs:status
+
+# Observability (Jaeger + Prometheus)
+npm run local:containers:otel:start
+npm run local:containers:otel:stop
+npm run local:containers:otel:status
+
+# ELK Stack (Elasticsearch + Logstash + Kibana)
+npm run local:containers:elk:start
+npm run local:containers:elk:stop
+npm run local:containers:elk:status
+
+# Airflow (Webserver + Scheduler)
+npm run local:containers:airflow:start
+npm run local:containers:airflow:stop
+npm run local:containers:airflow:status
+
+# Vector DBs (ChromaDB) — NOT included in "all" commands
+npm run local:containers:vectordbs:all:start
+npm run local:containers:vectordbs:all:stop
+npm run local:containers:vectordbs:all:status
+
+# All containers (excludes Vector DBs)
+npm run local:containers:all:start
+npm run local:containers:all:stop
+npm run local:containers:all:status
+```
+
+Note: `stop` commands use `docker compose down -v`, which **removes named volumes** (data is not persisted across restarts).
+
+## Architecture
+
+- **No application code** — this repo contains only Docker Compose configs and npm scripts.
+- Each service group has its own compose file under `CICD/Local/<service>/docker-compose.yaml`.
+- All compose files are combined under a single Docker Compose project (`-p my-local-dev-containers`) so containers can reference each other by container name.
+- PostgreSQL uses the `pgvector/pgvector:pg16` image with the `vector` extension auto-enabled on all databases via `create-databases.sql`.
+- Airflow connects to the shared PostgreSQL container (`local-postgres`) for its metadata DB, using the `airflow` database created by `CICD/Local/Postgres/init/create-databases.sql`.
+- Vector DBs live under `CICD/Local/VectorDBs/` and are **not** started by the `all` commands — use the `vectordbs:all` scripts explicitly.
+- Airflow DAGs are mounted from external project repos via `docker-compose.override.yaml` (gitignored). The `.example` template shows the pattern. DAGs mount into subdirectories under `/opt/airflow/dags/`.
+- ELK includes a one-shot `kibana-dashboard-import` container that auto-imports default dashboards via `import-dashboards.sh`.
+
+## Key Ports
+
+| Service | Port |
+|---------|------|
+| PostgreSQL | 5432 |
+| Redis | 6379 |
+| Jaeger UI | 16686 |
+| Jaeger OTLP (gRPC/HTTP) | 4317, 4318 |
+| Prometheus | 9090 |
+| Elasticsearch | 9200 |
+| Logstash | 5044, 9600 |
+| Kibana | 5601 |
+| Airflow UI | 8080 |
+| ChromaDB | 8000 |
+
+## Conventions
+
+- Container names follow the pattern `local-<service>` (e.g., `local-postgres`, `local-redis`, `local-jaeger`).
+- Default credentials: PostgreSQL `postgres/postgres`, Airflow `admin/admin`, ChromaDB `admin/admin`, Elasticsearch has security disabled.
+- The `docker-compose.override.yaml` pattern is used for per-developer config (gitignored); only `.example` templates are committed.
+- When adding a new service, create a new directory under `CICD/Local/`, add a `docker-compose.yaml`, and wire it into `package.json` scripts following the existing naming pattern.
