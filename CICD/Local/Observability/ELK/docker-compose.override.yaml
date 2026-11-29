@@ -1,0 +1,5 @@
+services:
+  kibana-dashboard-import:
+    volumes:
+      # eCommerce LLM project dashboards
+      - ../../../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/Dashboards/Kibana:/opt/kibana/dashboards/ecommerce-llm:ro

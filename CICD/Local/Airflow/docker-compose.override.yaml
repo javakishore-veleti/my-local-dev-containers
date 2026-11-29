@@ -1,0 +1,14 @@
+services:
+  airflow-webserver:
+    volumes:
+      # eCommerce LLM project DAGs
+      - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
+    environment:
+      PYTHONPATH: /opt/airflow/dags/ecommerce-llm:${PYTHONPATH:-}
+
+  airflow-scheduler:
+    volumes:
+      # eCommerce LLM project DAGs
+      - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
+    environment:
+      PYTHONPATH: /opt/airflow/dags/ecommerce-llm:${PYTHONPATH:-}
