@@ -10,6 +10,7 @@
 #   1. Add a volume mount under BOTH airflow-webserver and airflow-scheduler
 #   2. Use a unique subdirectory under /opt/airflow/dags/ per project
 #   3. The local path should point to your project's DAGs folder (relative to this file)
+#   4. Add the DAG subdirectory to PYTHONPATH so shared modules (common/) resolve
 #
 # Example paths assume repos are cloned as siblings under the same parent directory:
 #   ThisLaptopGPUProjects/
@@ -24,6 +25,9 @@ services:
       - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
       # Future project DAGs (uncomment and update path)
       # - ../../../../another-project/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/another-project
+    environment:
+      # Add each DAG subdirectory to PYTHONPATH so shared modules (common/) resolve
+      PYTHONPATH: /opt/airflow/dags/ecommerce-llm:${PYTHONPATH:-}
 
   airflow-scheduler:
     volumes:
@@ -31,3 +35,5 @@ services:
       - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
       # Future project DAGs (uncomment and update path)
       # - ../../../../another-project/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/another-project
+    environment:
+      PYTHONPATH: /opt/airflow/dags/ecommerce-llm:${PYTHONPATH:-}
