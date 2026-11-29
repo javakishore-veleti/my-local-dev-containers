@@ -24,6 +24,9 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 | **Airflow Webserver** | `apache/airflow:2.9.0-python3.11` | `8080` | DAG management UI (user: `admin`, password: `admin`) |
 | **Airflow Scheduler** | `apache/airflow:2.9.0-python3.11` | — | DAG execution and scheduling |
 | **ChromaDB** | `chromadb/chroma:latest` | `8000` | Vector database (user: `admin`, password: `admin`) |
+| **Milvus** | `milvusdb/milvus:v2.4.4` | `19530`, `9091` | Vector database (user: `root`, password: `admin`) |
+| **Milvus etcd** | `quay.io/coreos/etcd:v3.5.18` | — | Metadata store for Milvus |
+| **Milvus MinIO** | `minio/minio` | `9001` | Object storage for Milvus (user: `minioadmin`, password: `minioadmin`) |
 
 ---
 
@@ -50,7 +53,7 @@ npm run local:containers:airflow:start
 npm run local:containers:airflow:stop
 npm run local:containers:airflow:status
 
-# Vector DBs (ChromaDB) — not included in "all" by default
+# Vector DBs (ChromaDB + Milvus) — not included in "all" by default
 npm run local:containers:vectordbs:all:start
 npm run local:containers:vectordbs:all:stop
 npm run local:containers:vectordbs:all:status
@@ -83,6 +86,8 @@ my-local-dev-containers/
 |       |       |-- docker-compose.yaml
 |       |-- VectorDBs/
 |       |   |-- ChromaDB/
+|       |   |   |-- docker-compose.yaml
+|       |   |-- Milvus/
 |       |       |-- docker-compose.yaml
 |       |-- Airflow/
 |           |-- docker-compose.yaml
@@ -103,6 +108,8 @@ my-local-dev-containers/
 | **PostgreSQL** | `postgres` | `postgres` |
 | **Airflow** | `admin` | `admin` |
 | **ChromaDB** | `admin` | `admin` |
+| **Milvus** | `root` | `admin` |
+| **Milvus MinIO** | `minioadmin` | `minioadmin` |
 | **Elasticsearch** | — | Security disabled (single-node dev mode) |
 
 ---

@@ -31,7 +31,7 @@ npm run local:containers:airflow:start
 npm run local:containers:airflow:stop
 npm run local:containers:airflow:status
 
-# Vector DBs (ChromaDB) — NOT included in "all" commands
+# Vector DBs (ChromaDB + Milvus) — NOT included in "all" commands
 npm run local:containers:vectordbs:all:start
 npm run local:containers:vectordbs:all:stop
 npm run local:containers:vectordbs:all:status
@@ -69,10 +69,13 @@ Note: `stop` commands use `docker compose down -v`, which **removes named volume
 | Kibana | 5601 |
 | Airflow UI | 8080 |
 | ChromaDB | 8000 |
+| Milvus (gRPC) | 19530 |
+| Milvus (HTTP) | 9091 |
+| Milvus MinIO Console | 9001 |
 
 ## Conventions
 
 - Container names follow the pattern `local-<service>` (e.g., `local-postgres`, `local-redis`, `local-jaeger`).
-- Default credentials: PostgreSQL `postgres/postgres`, Airflow `admin/admin`, ChromaDB `admin/admin`, Elasticsearch has security disabled.
+- Default credentials: PostgreSQL `postgres/postgres`, Airflow `admin/admin`, ChromaDB `admin/admin`, Milvus `root/admin`, Milvus MinIO `minioadmin/minioadmin`, Elasticsearch has security disabled.
 - The `docker-compose.override.yaml` pattern is used for per-developer config (gitignored); only `.example` templates are committed.
 - When adding a new service, create a new directory under `CICD/Local/`, add a `docker-compose.yaml`, and wire it into `package.json` scripts following the existing naming pattern.
