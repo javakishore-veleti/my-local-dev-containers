@@ -1,0 +1,236 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Databases: Start (PostgreSQL + Redis)",
+      "type": "shell",
+      "command": "npm run local:containers:dbs:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Databases: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:dbs:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Databases: Status",
+      "type": "shell",
+      "command": "npm run local:containers:dbs:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Observability: Start (Jaeger + Prometheus)",
+      "type": "shell",
+      "command": "npm run local:containers:otel:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Observability: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:otel:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Observability: Status",
+      "type": "shell",
+      "command": "npm run local:containers:otel:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "ELK Stack: Start (Elasticsearch + Logstash + Kibana)",
+      "type": "shell",
+      "command": "npm run local:containers:elk:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "ELK Stack: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:elk:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "ELK Stack: Status",
+      "type": "shell",
+      "command": "npm run local:containers:elk:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Airflow: Start (Webserver + Scheduler)",
+      "type": "shell",
+      "command": "npm run local:containers:airflow:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Airflow: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:airflow:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Airflow: Status",
+      "type": "shell",
+      "command": "npm run local:containers:airflow:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Vector DBs: Start (ChromaDB + Milvus)",
+      "type": "shell",
+      "command": "npm run local:containers:vectordbs:all:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Vector DBs: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:vectordbs:all:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Vector DBs: Status",
+      "type": "shell",
+      "command": "npm run local:containers:vectordbs:all:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Ollama: Start (GPU)",
+      "type": "shell",
+      "command": "npm run local:containers:ollama:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Ollama: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:ollama:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Ollama: Status",
+      "type": "shell",
+      "command": "npm run local:containers:ollama:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "All Core: Start (DBs + OTel + ELK + Airflow)",
+      "type": "shell",
+      "command": "npm run local:containers:all:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "All Core: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:all:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "All Core: Status",
+      "type": "shell",
+      "command": "npm run local:containers:all:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Download All",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:all:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: List All",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:all:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Purge All",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:all:purge",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Download Mistral 7B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:mistral:7b:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Download DeepSeek R1 7B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:deepseek:r1-7b:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Download Llama 3.1 8B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Download Qwen 2.5 7B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:qwen:2.5-7b:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Purge Mistral 7B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:mistral:7b:purge",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Purge DeepSeek R1 7B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:deepseek:r1-7b:purge",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Purge Llama 3.1 8B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:meta:llama3.1-8b:purge",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Models: Purge Qwen 2.5 7B",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:qwen:2.5-7b:purge",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "LLM Status: Generate HTML Dashboard",
+      "type": "shell",
+      "command": "npm run local:containers:llm-models:downloads:overall-status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Runner — my-local-dev-containers</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0ece4; color: #2d2a26; padding: 40px; line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    h1 { font-size: 26px; font-weight: 700; color: #1a1816; margin-bottom: 4px; }
+    .subtitle { color: #78716c; margin-bottom: 32px; font-size: 14px; }
+
+    .section { background: #faf8f5; border: 1px solid #d6d0c8; border-left: 4px solid #8b7355; border-radius: 10px; padding: 24px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .section-title { font-size: 17px; font-weight: 600; color: #1a1816; margin-bottom: 14px; }
+
+    table { width: 100%; border-collapse: collapse; border: 1px solid #d6d0c8; border-radius: 8px; overflow: hidden; }
+    th { background: #ede9e1; padding: 11px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #57534e; border-bottom: 1px solid #d6d0c8; border-right: 1px solid #d6d0c8; }
+    th:last-child { border-right: none; }
+    td { padding: 11px 14px; border-top: 1px solid #e0dbd4; border-right: 1px solid #e0dbd4; font-size: 14px; color: #2d2a26; }
+    td:last-child { border-right: none; }
+    td code { background: #ede9e1; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #2d2a26; }
+
+    tr.cmd-row { cursor: pointer; transition: background 0.15s; }
+    tr.cmd-row:hover td { background: #e8e0d4; }
+    tr.cmd-row.copied td { background: #d5f0db !important; transition: background 0.1s; }
+
+    .copy-icon { display: inline-block; width: 16px; height: 16px; vertical-align: middle; opacity: 0.4; margin-right: 6px; }
+    tr.cmd-row:hover .copy-icon { opacity: 0.8; }
+
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #2d2a26; color: #faf8f5; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; }
+    .toast.show { opacity: 1; }
+
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid #d6d0c8; font-size: 12px; color: #a8a29e; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Command Runner</h1>
+    <p class="subtitle">Click any row to copy the command to clipboard. Paste into your terminal to run.</p>
+
+    <!-- Container Management -->
+    <div class="section">
+      <h2 class="section-title">Container Management</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Action</th>
+            <th>Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cmd-row" data-cmd="npm run local:containers:dbs:start">
+            <td>Databases</td>
+            <td>Start (PostgreSQL + Redis)</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:dbs:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:dbs:stop">
+            <td>Databases</td>
+            <td>Stop</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:dbs:stop</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:dbs:status">
+            <td>Databases</td>
+            <td>Status</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:dbs:status</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:otel:start">
+            <td>Observability</td>
+            <td>Start (Jaeger + Prometheus)</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:otel:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:otel:stop">
+            <td>Observability</td>
+            <td>Stop</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:otel:stop</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:otel:status">
+            <td>Observability</td>
+            <td>Status</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:otel:status</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:elk:start">
+            <td>ELK Stack</td>
+            <td>Start (Elasticsearch + Logstash + Kibana)</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:elk:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:elk:stop">
+            <td>ELK Stack</td>
+            <td>Stop</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:elk:stop</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:elk:status">
+            <td>ELK Stack</td>
+            <td>Status</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:elk:status</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:airflow:start">
+            <td>Airflow</td>
+            <td>Start (Webserver + Scheduler)</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:airflow:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:airflow:stop">
+            <td>Airflow</td>
+            <td>Stop</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:airflow:stop</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:airflow:status">
+            <td>Airflow</td>
+            <td>Status</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:airflow:status</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:vectordbs:all:start">
+            <td>Vector DBs</td>
+            <td>Start (ChromaDB + Milvus)</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:vectordbs:all:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:vectordbs:all:stop">
+            <td>Vector DBs</td>
+            <td>Stop</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:vectordbs:all:stop</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:vectordbs:all:status">
+            <td>Vector DBs</td>
+            <td>Status</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:vectordbs:all:status</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:ollama:start">
+            <td>Ollama</td>
+            <td>Start (GPU)</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:ollama:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:ollama:stop">
+            <td>Ollama</td>
+            <td>Stop</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:ollama:stop</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:ollama:status">
+            <td>Ollama</td>
+            <td>Status</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:ollama:status</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:all:start">
+            <td>All Core</td>
+            <td>Start (DBs + OTel + ELK + Airflow)</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:all:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:all:stop">
+            <td>All Core</td>
+            <td>Stop</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:all:stop</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:all:status">
+            <td>All Core</td>
+            <td>Status</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:all:status</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- LLM Model Downloads -->
+    <div class="section">
+      <h2 class="section-title">LLM Model Downloads</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Action</th>
+            <th>Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:all:start">
+            <td>All Models</td>
+            <td>Download All</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:all:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:all:status">
+            <td>All Models</td>
+            <td>List All</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:all:status</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:all:purge">
+            <td>All Models</td>
+            <td>Purge All</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:all:purge</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:mistral:7b:start">
+            <td>Mistral 7B</td>
+            <td>Download</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:mistral:7b:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:mistral:7b:purge">
+            <td>Mistral 7B</td>
+            <td>Purge</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:mistral:7b:purge</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:deepseek:r1-7b:start">
+            <td>DeepSeek R1 7B</td>
+            <td>Download</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:deepseek:r1-7b:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:deepseek:r1-7b:purge">
+            <td>DeepSeek R1 7B</td>
+            <td>Purge</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:deepseek:r1-7b:purge</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start">
+            <td>Llama 3.1 8B</td>
+            <td>Download</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:meta:llama3.1-8b:purge">
+            <td>Llama 3.1 8B</td>
+            <td>Purge</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:meta:llama3.1-8b:purge</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:qwen:2.5-7b:start">
+            <td>Qwen 2.5 7B</td>
+            <td>Download</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:qwen:2.5-7b:start</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:qwen:2.5-7b:purge">
+            <td>Qwen 2.5 7B</td>
+            <td>Purge</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:qwen:2.5-7b:purge</code></td>
+          </tr>
+          <tr class="cmd-row" data-cmd="npm run local:containers:llm-models:downloads:overall-status">
+            <td>Dashboard</td>
+            <td>Generate HTML Status Report</td>
+            <td><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><code>npm run local:containers:llm-models:downloads:overall-status</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="toast" id="toast">Copied!</div>
+    <div class="footer">my-local-dev-containers &mdash; Command Runner (click to copy)</div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.cmd-row').forEach(function(row) {
+      row.addEventListener('click', function() {
+        var cmd = this.getAttribute('data-cmd');
+        navigator.clipboard.writeText(cmd).then(function() {
+          row.classList.add('copied');
+          var toast = document.getElementById('toast');
+          toast.textContent = 'Copied: ' + cmd;
+          toast.classList.add('show');
+          setTimeout(function() { row.classList.remove('copied'); }, 600);
+          setTimeout(function() { toast.classList.remove('show'); }, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
