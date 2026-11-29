@@ -13,15 +13,16 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 ## Table of Contents
 
 - [Containers](#containers)
-- [Quick Start](#quick-start)
+- [Command Reference](#command-reference)
+  - [Container Management](#container-management)
+  - [LLM Model Downloads](#llm-model-downloads)
 - [Directory Structure](#directory-structure)
 - [Default Credentials](#default-credentials)
 - [LLM Infrastructure](#llm-infrastructure)
   - [Inference Engines](#inference-engines)
   - [Open-Source Models](#open-source-models)
   - [Host Model Storage](#host-model-storage)
-  - [Setup](#setup)
-  - [Model Management](#model-management)
+  - [First-Time LLM Setup](#first-time-llm-setup)
 - [Mounting Airflow DAGs from Project Repos](#mounting-airflow-dags-from-project-repos)
 - [Used By](#used-by)
 - [License](#license)
@@ -49,44 +50,58 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 
 ---
 
-## Quick Start
+## Command Reference
 
-```bash
-# Databases (PostgreSQL + Redis)
-npm run local:containers:dbs:start
-npm run local:containers:dbs:stop
-npm run local:containers:dbs:status
+### Container Management
 
-# Observability (Jaeger + Prometheus)
-npm run local:containers:otel:start
-npm run local:containers:otel:stop
-npm run local:containers:otel:status
+| Command | What It Does | When to Use |
+|---------|-------------|-------------|
+| `npm run local:containers:dbs:start` | Start PostgreSQL + Redis | Need databases for app development |
+| `npm run local:containers:dbs:stop` | Stop PostgreSQL + Redis and remove volumes | Done with databases |
+| `npm run local:containers:dbs:status` | Show PostgreSQL + Redis container status | Check if databases are running |
+| `npm run local:containers:otel:start` | Start Jaeger + Prometheus | Need distributed tracing or metrics |
+| `npm run local:containers:otel:stop` | Stop Jaeger + Prometheus and remove volumes | Done with observability |
+| `npm run local:containers:otel:status` | Show Jaeger + Prometheus container status | Check if observability is running |
+| `npm run local:containers:elk:start` | Start Elasticsearch + Logstash + Kibana | Need log aggregation and search |
+| `npm run local:containers:elk:stop` | Stop ELK stack and remove volumes | Done with logging |
+| `npm run local:containers:elk:status` | Show ELK stack container status | Check if ELK is running |
+| `npm run local:containers:airflow:start` | Start Airflow Webserver + Scheduler | Need DAG orchestration |
+| `npm run local:containers:airflow:stop` | Stop Airflow and remove volumes | Done with Airflow |
+| `npm run local:containers:airflow:status` | Show Airflow container status | Check if Airflow is running |
+| `npm run local:containers:vectordbs:all:start` | Start ChromaDB + Milvus | Need vector databases for embeddings |
+| `npm run local:containers:vectordbs:all:stop` | Stop ChromaDB + Milvus and remove volumes | Done with vector databases |
+| `npm run local:containers:vectordbs:all:status` | Show ChromaDB + Milvus container status | Check if vector DBs are running |
+| `npm run local:containers:ollama:start` | Start Ollama LLM server with GPU | Need local LLM inference |
+| `npm run local:containers:ollama:stop` | Stop Ollama and remove volumes | Done with LLM inference |
+| `npm run local:containers:ollama:status` | Show Ollama container status | Check if Ollama is running |
+| `npm run local:containers:all:start` | Start all core containers (DBs, OTel, ELK, Airflow) | Full dev environment startup |
+| `npm run local:containers:all:stop` | Stop all core containers and remove volumes | Full dev environment shutdown |
+| `npm run local:containers:all:status` | Show all core container statuses | Quick health check |
 
-# ELK Stack (Elasticsearch + Logstash + Kibana)
-npm run local:containers:elk:start
-npm run local:containers:elk:stop
-npm run local:containers:elk:status
+> **Note:** `all` commands exclude Vector DBs and Ollama — start those separately when needed. All `stop` commands use `docker compose down -v` which **removes named volumes**.
 
-# Apache Airflow (Webserver + Scheduler)
-npm run local:containers:airflow:start
-npm run local:containers:airflow:stop
-npm run local:containers:airflow:status
+### LLM Model Downloads
 
-# Vector DBs (ChromaDB + Milvus) — not included in "all" by default
-npm run local:containers:vectordbs:all:start
-npm run local:containers:vectordbs:all:stop
-npm run local:containers:vectordbs:all:status
+Ollama container must be running before using these commands.
 
-# Ollama LLM Server — not included in "all" by default
-npm run local:containers:ollama:start
-npm run local:containers:ollama:stop
-npm run local:containers:ollama:status
-
-# All containers (excludes Vector DBs and Ollama)
-npm run local:containers:all:start
-npm run local:containers:all:stop
-npm run local:containers:all:status
-```
+| Command | What It Does | When to Use |
+|---------|-------------|-------------|
+| `npm run local:containers:llm-models:downloads:mistral:7b:start` | Download Mistral 7B | Need Mistral for inference |
+| `npm run local:containers:llm-models:downloads:mistral:7b:status` | Show Mistral 7B model info | Check if Mistral is downloaded |
+| `npm run local:containers:llm-models:downloads:mistral:7b:purge` | Remove Mistral 7B | Free up disk space |
+| `npm run local:containers:llm-models:downloads:deepseek:r1-7b:start` | Download DeepSeek R1 7B | Need DeepSeek for inference |
+| `npm run local:containers:llm-models:downloads:deepseek:r1-7b:status` | Show DeepSeek R1 7B model info | Check if DeepSeek is downloaded |
+| `npm run local:containers:llm-models:downloads:deepseek:r1-7b:purge` | Remove DeepSeek R1 7B | Free up disk space |
+| `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start` | Download Llama 3.1 8B | Need Llama for inference |
+| `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:status` | Show Llama 3.1 8B model info | Check if Llama is downloaded |
+| `npm run local:containers:llm-models:downloads:meta:llama3.1-8b:purge` | Remove Llama 3.1 8B | Free up disk space |
+| `npm run local:containers:llm-models:downloads:qwen:2.5-7b:start` | Download Qwen 2.5 7B | Need Qwen for inference |
+| `npm run local:containers:llm-models:downloads:qwen:2.5-7b:status` | Show Qwen 2.5 7B model info | Check if Qwen is downloaded |
+| `npm run local:containers:llm-models:downloads:qwen:2.5-7b:purge` | Remove Qwen 2.5 7B | Free up disk space |
+| `npm run local:containers:llm-models:downloads:all:start` | Download all 4 models | First-time setup |
+| `npm run local:containers:llm-models:downloads:all:status` | List all downloaded models | See what's available |
+| `npm run local:containers:llm-models:downloads:all:purge` | Remove all models | Clean slate |
+| `npm run local:containers:llm-models:downloads:overall-status` | Generate HTML infrastructure dashboard | Visual status overview |
 
 ---
 
@@ -179,43 +194,13 @@ Models live on the host filesystem, mounted into containers. No WSL2 virtual dis
     |-- Qwen/qwen-2.5-7b/
 ```
 
-### Setup
+### First-Time LLM Setup
 
 ```bash
-# 1. Copy the env template and set your models path
 cp CICD/Local/LLM-OpenSource/Ollama/.env.example CICD/Local/LLM-OpenSource/Ollama/.env
-
-# 2. Start the Ollama container
+# Edit .env to set your models host path, then:
 npm run local:containers:ollama:start
-
-# 3. Download models (Ollama container must be running)
 npm run local:containers:llm-models:downloads:all:start
-
-# Or download individually
-npm run local:containers:llm-models:downloads:mistral:7b:start
-npm run local:containers:llm-models:downloads:deepseek:r1-7b:start
-npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start
-npm run local:containers:llm-models:downloads:qwen:2.5-7b:start
-```
-
-### Model Management
-
-```bash
-# Check individual model
-npm run local:containers:llm-models:downloads:mistral:7b:status
-
-# List all downloaded models
-npm run local:containers:llm-models:downloads:all:status
-
-# Remove a model
-npm run local:containers:llm-models:downloads:mistral:7b:purge
-
-# Remove all models
-npm run local:containers:llm-models:downloads:all:purge
-
-# Generate HTML infrastructure dashboard
-npm run local:containers:llm-models:downloads:overall-status
-# Report saved to: CICD/Local/LLM-OpenSource/reports/llm-status.html
 ```
 
 ---
