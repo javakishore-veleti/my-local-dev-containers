@@ -152,9 +152,6 @@ activemq-data/
 # Docker Compose overrides (per-developer DAG mounts)
 docker-compose.override.yaml
 
-# Generated reports
-**/reports/
-
 # Environments
 .env
 .envrc

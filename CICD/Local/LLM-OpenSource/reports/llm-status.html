@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Infrastructure Status</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0ece4; color: #2d2a26; padding: 40px; line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    h1 { font-size: 26px; font-weight: 700; color: #1a1816; margin-bottom: 4px; }
+    .subtitle { color: #78716c; margin-bottom: 32px; font-size: 14px; }
+
+    /* Summary row */
+    .summary { display: flex; gap: 14px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: #faf8f5; border: 1px solid #d6d0c8; border-radius: 10px; padding: 16px 20px; min-width: 160px; }
+    .stat-label { font-size: 11px; color: #78716c; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+    .stat-value { font-size: 22px; font-weight: 700; color: #1a1816; }
+
+    /* Sections */
+    .section { background: #faf8f5; border: 1px solid #d6d0c8; border-left: 4px solid #8b7355; border-radius: 10px; padding: 24px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .section-header { margin-bottom: 16px; }
+    .section-title { font-size: 17px; font-weight: 600; color: #1a1816; margin-bottom: 4px; }
+    .section-desc { font-size: 13px; color: #78716c; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; border: 1px solid #d6d0c8; border-radius: 8px; overflow: hidden; }
+    th { background: #ede9e1; padding: 11px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #57534e; border-bottom: 1px solid #d6d0c8; border-right: 1px solid #d6d0c8; }
+    th:last-child { border-right: none; }
+    td { padding: 11px 14px; border-top: 1px solid #e0dbd4; border-right: 1px solid #e0dbd4; font-size: 14px; color: #2d2a26; }
+    td:last-child { border-right: none; }
+    tr:hover td { background: #f3efe9; }
+    td code { background: #ede9e1; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #2d2a26; }
+
+    /* Badges */
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .badge.running { background: #d5f0db; color: #1a5c2a; }
+    .badge.stopped { background: #f5d5d5; color: #8b1a1a; }
+    .badge.not-configured { background: #e8e4de; color: #78716c; }
+    .badge.downloaded { background: #d5f0db; color: #1a5c2a; }
+    .badge.not-downloaded { background: #f5d5d5; color: #8b1a1a; }
+    .badge.unknown { background: #f5ecd5; color: #7c5c1a; }
+    .badge.present { background: #d5f0db; color: #1a5c2a; }
+    .badge.empty { background: #e8e4de; color: #78716c; }
+
+    .info-row { display: flex; gap: 24px; margin-bottom: 14px; flex-wrap: wrap; font-size: 13px; color: #57534e; }
+    .info-row strong { color: #2d2a26; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid #d6d0c8; font-size: 12px; color: #a8a29e; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>LLM Infrastructure Status</h1>
+    <p class="subtitle">Generated: 2026-11-29 13:10:10</p>
+
+    <div class="summary">
+      <div class="stat">
+        <div class="stat-label">Total Models</div>
+        <div class="stat-value">4</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">In Ollama</div>
+        <div class="stat-value">0 / 4</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">In HuggingFace</div>
+        <div class="stat-value">0 / 4</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Engines Active</div>
+        <div class="stat-value">0 / 2</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Inference Engines -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Inference Engines</h2>
+        <p class="section-desc">All engines run as Docker containers with NVIDIA GPU passthrough. Each exposes an OpenAI-compatible API.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Engine</th>
+            <th>Docker Image</th>
+            <th>Port</th>
+            <th>Best For</th>
+            <th>Status</th>
+            <th>Config Path</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ollama</td>
+            <td><code>ollama/ollama</code></td>
+            <td>11434</td>
+            <td>Easy model management, quick dev</td>
+            <td><span class="badge not-configured">Not configured</span></td>
+            <td><code>LLM-OpenSource/Ollama/</code></td>
+          </tr>
+          <tr>
+            <td>vLLM</td>
+            <td><code>vllm/vllm-openai</code></td>
+            <td>8001</td>
+            <td>High-throughput production serving</td>
+            <td><span class="badge not-configured">Not configured</span></td>
+            <td><code>LLM-OpenSource/vLLM/</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 2: Models -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Open-Source Models</h2>
+        <p class="section-desc">Models available across inference engines. All models are max 7-8B parameters to fit within 12GB VRAM.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Model</th>
+            <th>Params</th>
+            <th>Disk Size</th>
+            <th>Ollama</th>
+            <th>HuggingFace</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mistral AI</td>
+            <td>Mistral 7B</td>
+            <td>7B</td>
+            <td>N/A</td>
+            <td><span class="badge unknown">unknown</span></td>
+            <td><span class="badge empty">empty</span></td>
+          </tr>
+          <tr>
+            <td>DeepSeek</td>
+            <td>DeepSeek R1 7B</td>
+            <td>7B</td>
+            <td>N/A</td>
+            <td><span class="badge unknown">unknown</span></td>
+            <td><span class="badge empty">empty</span></td>
+          </tr>
+          <tr>
+            <td>Meta</td>
+            <td>Llama 3.1 8B</td>
+            <td>8B</td>
+            <td>N/A</td>
+            <td><span class="badge unknown">unknown</span></td>
+            <td><span class="badge empty">empty</span></td>
+          </tr>
+          <tr>
+            <td>Alibaba / Qwen</td>
+            <td>Qwen 2.5 7B</td>
+            <td>7B</td>
+            <td>N/A</td>
+            <td><span class="badge unknown">unknown</span></td>
+            <td><span class="badge empty">empty</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 3: Host Storage -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Host Model Storage</h2>
+        <p class="section-desc">Models are stored as data files on the host filesystem (no software installed). Each engine mounts its folder.</p>
+      </div>
+      <div class="info-row">
+        <div><strong>Base Path:</strong> ~/runtime_data/AI_Downloads/OpenSourceModels/</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Folder</th>
+            <th>Purpose</th>
+            <th>Used By</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Ollama/</code></td>
+            <td>Ollama-managed model blobs (mounted into container)</td>
+            <td>Ollama</td>
+          </tr>
+          <tr>
+            <td><code>HuggingFace/&lt;Provider&gt;/&lt;model-version&gt;/</code></td>
+            <td>Raw GGUF / safetensors files</td>
+            <td>vLLM, fine-tuning scripts</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      my-local-dev-containers &mdash; LLM Infrastructure Dashboard
+    </div>
+  </div>
+</body>
+</html>
