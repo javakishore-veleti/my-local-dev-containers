@@ -62,9 +62,9 @@ Note: `stop` commands use `docker compose down -v`, which **removes named volume
 - PostgreSQL uses the `pgvector/pgvector:pg16` image with the `vector` extension auto-enabled on all databases via `create-databases.sql`.
 - Airflow connects to the shared PostgreSQL container (`local-postgres`) for its metadata DB, using the `airflow` database created by `CICD/Local/Postgres/init/create-databases.sql`.
 - Vector DBs live under `CICD/Local/VectorDBs/` and are **not** started by the `all` commands — use the `vectordbs:all` scripts explicitly.
-- Ollama runs with NVIDIA GPU passthrough. Models are stored on the host filesystem (configured via `CICD/Local/LLM-OpenSource/Ollama/.env`), mounted into the container. Models are data files, not software installs.
-- LLM model scripts use `docker exec` against the running Ollama container. The container must be started before downloading/managing models.
-- `overall-status` script generates an HTML report at `CICD/Local/LLM-OpenSource/Ollama/reports/model-status.html`.
+- LLM inference engines (Ollama, vLLM) live under `CICD/Local/LLM-OpenSource/` with NVIDIA GPU passthrough. Models are data files stored on the host filesystem (configured via `.env`), mounted into containers — no software installed on host.
+- LLM model download scripts use `docker exec` against the running Ollama container. The container must be started before downloading/managing models.
+- `overall-status` script generates an HTML dashboard at `CICD/Local/LLM-OpenSource/reports/llm-status.html` showing all engines, models, and storage.
 - Airflow DAGs are mounted from external project repos via `docker-compose.override.yaml` (gitignored). The `.example` template shows the pattern. DAGs mount into subdirectories under `/opt/airflow/dags/`.
 - ELK includes a one-shot `kibana-dashboard-import` container that auto-imports default dashboards via `import-dashboards.sh`.
 

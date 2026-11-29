@@ -96,10 +96,10 @@ my-local-dev-containers/
 |       |   |-- Milvus/
 |       |       |-- docker-compose.yaml
 |       |-- LLM-OpenSource/
+|       |   |-- generate-status-report.sh  # HTML dashboard generator
 |       |   |-- Ollama/
 |       |       |-- docker-compose.yaml
-|       |       |-- .env.example         # Copy to .env, set your models path
-|       |       |-- generate-status-report.sh
+|       |       |-- .env.example           # Copy to .env, set your models path
 |       |-- Airflow/
 |           |-- docker-compose.yaml
 |           |-- docker-compose.override.yaml.example
@@ -125,33 +125,65 @@ my-local-dev-containers/
 
 ---
 
-## Ollama LLM Model Management
+## LLM Infrastructure
 
-Ollama runs as a Docker container with NVIDIA GPU passthrough. Models are stored on the host filesystem (just data files, no software install).
+### Inference Engines
 
-**Setup:**
+All engines run as Docker containers with NVIDIA GPU passthrough. Each exposes an OpenAI-compatible API.
+
+| Engine | Docker Image | Port | Best For | Config Path |
+|--------|-------------|------|----------|-------------|
+| **Ollama** | `ollama/ollama` | `11434` | Easy model management, quick dev | `CICD/Local/LLM-OpenSource/Ollama/` |
+| **vLLM** | `vllm/vllm-openai` | `8001` | High-throughput production serving | `CICD/Local/LLM-OpenSource/vLLM/` |
+
+### Open-Source Models
+
+All models are max 7-8B parameters to fit within 12GB VRAM (RTX 5070 Ti). Models are stored as data files on the host filesystem — no software installed.
+
+| Provider | Model | Params | Est. Size |
+|----------|-------|--------|-----------|
+| Mistral AI | Mistral 7B | 7B | ~4.1GB |
+| DeepSeek | DeepSeek R1 7B | 7B | ~4.7GB |
+| Meta | Llama 3.1 8B | 8B | ~4.7GB |
+| Alibaba / Qwen | Qwen 2.5 7B | 7B | ~4.7GB |
+
+### Host Model Storage
+
+Models live on the host filesystem, mounted into containers. No WSL2 virtual disk bloat.
+
+```
+~/runtime_data/AI_Downloads/OpenSourceModels/
+|-- Ollama/                              # Mounted into Ollama container
+|-- HuggingFace/                         # Raw GGUF / safetensors files
+    |-- Mistral/mistral-7b/
+    |-- DeepSeek/deepseek-r1-7b/
+    |-- Meta/llama-3.1-8b/
+    |-- Qwen/qwen-2.5-7b/
+```
+
+### Setup
 
 ```bash
-# 1. Copy the env template and update the models path
+# 1. Copy the env template and set your models path
 cp CICD/Local/LLM-OpenSource/Ollama/.env.example CICD/Local/LLM-OpenSource/Ollama/.env
 
 # 2. Start the Ollama container
 npm run local:containers:ollama:start
 
 # 3. Download models (Ollama container must be running)
+npm run local:containers:llm-models:downloads:all:start
+
+# Or download individually
 npm run local:containers:llm-models:downloads:mistral:7b:start
 npm run local:containers:llm-models:downloads:deepseek:r1-7b:start
 npm run local:containers:llm-models:downloads:meta:llama3.1-8b:start
 npm run local:containers:llm-models:downloads:qwen:2.5-7b:start
-
-# Or download all at once
-npm run local:containers:llm-models:downloads:all:start
 ```
 
-**Model Management:**
+### Model Management
 
 ```bash
-# Check individual model status
+# Check individual model
 npm run local:containers:llm-models:downloads:mistral:7b:status
 
 # List all downloaded models
@@ -163,29 +195,9 @@ npm run local:containers:llm-models:downloads:mistral:7b:purge
 # Remove all models
 npm run local:containers:llm-models:downloads:all:purge
 
-# Generate HTML status report
+# Generate HTML infrastructure dashboard
 npm run local:containers:llm-models:downloads:overall-status
-# Report saved to: CICD/Local/LLM-OpenSource/Ollama/reports/model-status.html
-```
-
-**Planned Models:**
-
-| Provider | Model | Ollama Tag | Parameters | Est. Size |
-|----------|-------|------------|------------|-----------|
-| Mistral AI | Mistral 7B | `mistral:7b` | 7B | ~4.1GB |
-| DeepSeek | DeepSeek R1 7B | `deepseek-r1:7b` | 7B | ~4.7GB |
-| Meta | Llama 3.1 8B | `llama3.1:8b` | 8B | ~4.7GB |
-| Alibaba / Qwen | Qwen 2.5 7B | `qwen2.5:7b` | 7B | ~4.7GB |
-
-**Host folder structure:**
-
-```
-~/runtime_data/AI_Downloads/OpenSourceModels/
-|-- Ollama/              # Mounted into container, Ollama manages internally
-|-- HuggingFace/         # Raw model files for llama.cpp, vLLM, fine-tuning
-    |-- Mistral/
-    |-- DeepSeek/
-    |-- Meta/
+# Report saved to: CICD/Local/LLM-OpenSource/reports/llm-status.html
 ```
 
 ---
