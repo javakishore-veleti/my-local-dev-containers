@@ -3,6 +3,8 @@ services:
     volumes:
       # eCommerce LLM project DAGs
       - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
+      # Host datasets folder — persists across container destroy/recreate
+      - ~/runtime_data/datasets:/opt/airflow/data/datasets
     environment:
       PYTHONPATH: /opt/airflow/dags/ecommerce-llm:${PYTHONPATH:-}
 
@@ -10,5 +12,7 @@ services:
     volumes:
       # eCommerce LLM project DAGs
       - ../../../../ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/DAGS/Apache-Airflow-DAGS:/opt/airflow/dags/ecommerce-llm
+      # Host datasets folder — persists across container destroy/recreate
+      - ~/runtime_data/datasets:/opt/airflow/data/datasets
     environment:
       PYTHONPATH: /opt/airflow/dags/ecommerce-llm:${PYTHONPATH:-}
