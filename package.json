@@ -22,7 +22,7 @@
     "local:containers:elk:start": "docker compose -p my-local-dev-containers -f CICD/Local/Observability/ELK/docker-compose.yaml up -d",
     "local:containers:elk:stop": "docker compose -p my-local-dev-containers -f CICD/Local/Observability/ELK/docker-compose.yaml down -v",
     "local:containers:elk:status": "docker compose -p my-local-dev-containers -f CICD/Local/Observability/ELK/docker-compose.yaml ps",
-    "local:containers:airflow:start": "docker compose -p my-local-dev-containers -f CICD/Local/Airflow/docker-compose.yaml -f CICD/Local/Airflow/docker-compose.override.yaml up -d",
+    "local:containers:airflow:start": "bash CICD/Local/Airflow/start.sh",
     "local:containers:airflow:stop": "docker compose -p my-local-dev-containers -f CICD/Local/Airflow/docker-compose.yaml -f CICD/Local/Airflow/docker-compose.override.yaml down -v",
     "local:containers:airflow:status": "docker compose -p my-local-dev-containers -f CICD/Local/Airflow/docker-compose.yaml -f CICD/Local/Airflow/docker-compose.override.yaml ps",
     "local:containers:vectordbs:all:start": "docker compose -p my-local-dev-containers -f CICD/Local/VectorDBs/ChromaDB/docker-compose.yaml -f CICD/Local/VectorDBs/Milvus/docker-compose.yaml up -d",
