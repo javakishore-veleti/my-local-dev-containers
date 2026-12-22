@@ -22,6 +22,7 @@ CONTAINERS=(
   "local-milvus|Milvus|19530|Vector DBs"
   "local-milvus-etcd|Milvus etcd|—|Vector DBs"
   "local-milvus-minio|Milvus MinIO|9001|Vector DBs"
+  "local-neo4j|Neo4j|7474|Graph DB"
   "local-ollama|Ollama|11434|LLM"
 )
 
@@ -34,6 +35,7 @@ WEB_SERVICES=(
   "local-airflow-webserver|Airflow|8080|/|admin|admin"
   "local-chromadb|ChromaDB API|8000|/api/v1/heartbeat|admin|admin"
   "local-milvus-minio|Milvus MinIO Console|9001|/|minioadmin|minioadmin"
+  "local-neo4j|Neo4j Browser|7474|/|neo4j|password"
   "local-ollama|Ollama API|11434|/api/tags|—|—"
 )
 
@@ -42,6 +44,7 @@ DB_SERVICES=(
   "local-postgres|PostgreSQL|5432|postgres|postgres"
   "local-redis|Redis|6379|—|— (no auth)"
   "local-milvus|Milvus gRPC|19530|root|admin"
+  "local-neo4j|Neo4j Bolt|7687|neo4j|password"
 )
 
 check_container() {

@@ -50,6 +50,7 @@ This repo provides a centralized set of Docker Compose configurations for runnin
 | **Milvus** | `milvusdb/milvus:v2.4.4` | `19530`, `9091` | Vector database (user: `root`, password: `admin`) |
 | **Milvus etcd** | `quay.io/coreos/etcd:v3.5.18` | — | Metadata store for Milvus |
 | **Milvus MinIO** | `minio/minio` | `9001` | Object storage for Milvus (user: `minioadmin`, password: `minioadmin`) |
+| **Neo4j** | `neo4j:5.26-community` | `7474`, `7687` | Graph database (user: `neo4j`, password: `password`) |
 | **Ollama** | `ollama/ollama:latest` | `11434` | LLM inference server with GPU passthrough |
 
 ---
@@ -76,6 +77,7 @@ Start everything at once, or pick individual groups below.
 | ELK Stack (Elasticsearch + Logstash + Kibana) | `npm run local:containers:elk:start` |
 | Airflow (Webserver + Scheduler) | `npm run local:containers:airflow:start` |
 | Vector DBs (ChromaDB + Milvus) | `npm run local:containers:vectordbs:all:start` |
+| Neo4j (on demand) | `npm run local:containers:neo4j:start` |
 | Ollama LLM Server (GPU) | `npm run local:containers:ollama:start` |
 
 </details>
@@ -96,6 +98,7 @@ Start everything at once, or pick individual groups below.
 | ELK Stack | `npm run local:containers:elk:stop` |
 | Airflow | `npm run local:containers:airflow:stop` |
 | Vector DBs | `npm run local:containers:vectordbs:all:stop` |
+| Neo4j | `npm run local:containers:neo4j:stop` |
 | Ollama | `npm run local:containers:ollama:stop` |
 
 </details>
@@ -122,6 +125,7 @@ Reports are saved to `reports/status/status-YYYY-MM-DD-HH-MM-SS.html` (gitignore
 | ELK Stack | `npm run local:containers:elk:status` |
 | Airflow | `npm run local:containers:airflow:status` |
 | Vector DBs | `npm run local:containers:vectordbs:all:status` |
+| Neo4j | `npm run local:containers:neo4j:status` |
 | Ollama | `npm run local:containers:ollama:status` |
 
 </details>
@@ -196,6 +200,8 @@ my-local-dev-containers/
 |       |   |   |-- docker-compose.yaml
 |       |   |-- Milvus/
 |       |       |-- docker-compose.yaml
+|       |-- Neo4j/
+|       |   |-- docker-compose.yaml
 |       |-- LLM-OpenSource/
 |       |   |-- generate-status-report.sh  # HTML dashboard generator
 |       |   |-- Ollama/
@@ -222,6 +228,7 @@ my-local-dev-containers/
 | **ChromaDB** | `admin` | `admin` |
 | **Milvus** | `root` | `admin` |
 | **Milvus MinIO** | `minioadmin` | `minioadmin` |
+| **Neo4j** | `neo4j` | `password` |
 | **Elasticsearch** | — | Security disabled (single-node dev mode) |
 
 ---

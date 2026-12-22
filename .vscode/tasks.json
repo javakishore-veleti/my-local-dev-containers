@@ -107,6 +107,27 @@
       "presentation": { "reveal": "always", "panel": "shared" }
     },
     {
+      "label": "Neo4j: Start",
+      "type": "shell",
+      "command": "npm run local:containers:neo4j:start",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Neo4j: Stop",
+      "type": "shell",
+      "command": "npm run local:containers:neo4j:stop",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Neo4j: Status",
+      "type": "shell",
+      "command": "npm run local:containers:neo4j:status",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
       "label": "Ollama: Start (GPU)",
       "type": "shell",
       "command": "npm run local:containers:ollama:start",

@@ -1,7 +1,7 @@
 {
   "name": "my-local-dev-containers",
   "version": "1.0.0",
-  "description": "Shared local Docker containers for development — PostgreSQL, Redis, Observability (OTel), ELK Stack, Apache Airflow",
+  "description": "Shared local Docker containers for development — PostgreSQL, Redis, Neo4j, Observability (OTel), ELK Stack, Apache Airflow",
   "homepage": "https://github.com/javakishore-veleti/my-local-dev-containers#readme",
   "bugs": {
     "url": "https://github.com/javakishore-veleti/my-local-dev-containers/issues"
@@ -28,6 +28,9 @@
     "local:containers:vectordbs:all:start": "docker compose -p my-local-dev-containers -f CICD/Local/VectorDBs/ChromaDB/docker-compose.yaml -f CICD/Local/VectorDBs/Milvus/docker-compose.yaml up -d",
     "local:containers:vectordbs:all:stop": "docker compose -p my-local-dev-containers -f CICD/Local/VectorDBs/ChromaDB/docker-compose.yaml -f CICD/Local/VectorDBs/Milvus/docker-compose.yaml down -v",
     "local:containers:vectordbs:all:status": "docker compose -p my-local-dev-containers -f CICD/Local/VectorDBs/ChromaDB/docker-compose.yaml -f CICD/Local/VectorDBs/Milvus/docker-compose.yaml ps",
+    "local:containers:neo4j:start": "docker compose -p my-local-dev-containers -f CICD/Local/Neo4j/docker-compose.yaml up -d",
+    "local:containers:neo4j:stop": "docker compose -p my-local-dev-containers -f CICD/Local/Neo4j/docker-compose.yaml down -v",
+    "local:containers:neo4j:status": "docker compose -p my-local-dev-containers -f CICD/Local/Neo4j/docker-compose.yaml ps",
     "local:containers:ollama:start": "docker compose -p my-local-dev-containers --env-file CICD/Local/LLM-OpenSource/Ollama/.env -f CICD/Local/LLM-OpenSource/Ollama/docker-compose.yaml up -d",
     "local:containers:ollama:stop": "docker compose -p my-local-dev-containers --env-file CICD/Local/LLM-OpenSource/Ollama/.env -f CICD/Local/LLM-OpenSource/Ollama/docker-compose.yaml down -v",
     "local:containers:ollama:status": "docker compose -p my-local-dev-containers --env-file CICD/Local/LLM-OpenSource/Ollama/.env -f CICD/Local/LLM-OpenSource/Ollama/docker-compose.yaml ps",
