@@ -21,6 +21,11 @@ npm run local:containers:otel:start
 npm run local:containers:otel:stop
 npm run local:containers:otel:status
 
+# LLM observability (Phoenix + Prometheus + Grafana), on demand; not in "all" dev commands
+npm run local:containers:llm-ops:all:start
+npm run local:containers:llm-ops:all:stop
+npm run local:containers:llm-ops:all:status
+
 # ELK Stack (Elasticsearch + Logstash + Kibana)
 npm run local:containers:elk:start
 npm run local:containers:elk:stop

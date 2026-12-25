@@ -1,0 +1,47 @@
+services:
+  phoenix:
+    image: arizephoenix/phoenix:version-4.0.0
+    container_name: local-phoenix
+    restart: unless-stopped
+    # Runs as root so the named volume is writable (local use only).
+    user: "0"
+    ports:
+      - "6006:6006"
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    volumes:
+      - phoenix_data:/mnt/data
+
+  llm-prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: local-llm-prometheus
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - llm_prometheus_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: local-grafana
+    restart: unless-stopped
+    depends_on:
+      - llm-prometheus
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: local-only-admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  phoenix_data:
+  llm_prometheus_data:
+  grafana_data:

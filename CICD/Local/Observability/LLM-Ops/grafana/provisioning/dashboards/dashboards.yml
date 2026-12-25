@@ -1,0 +1,9 @@
+apiVersion: 1
+
+providers:
+  - name: "LLM ops"
+    folder: "Healthcare ontology"
+    type: file
+    disableDeletion: true
+    options:
+      path: /var/lib/grafana/dashboards
