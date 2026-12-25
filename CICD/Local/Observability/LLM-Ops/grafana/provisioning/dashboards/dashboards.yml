@@ -4,6 +4,6 @@ providers:
   - name: "LLM ops"
     folder: "Healthcare ontology"
     type: file
-    disableDeletion: true
+    disableDeletion: false
     options:
       path: /var/lib/grafana/dashboards

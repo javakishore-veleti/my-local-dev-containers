@@ -21,7 +21,7 @@ services:
     ports:
       - "9091:9090"
     volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus:/etc/prometheus:ro
       - llm_prometheus_data:/prometheus
 
   grafana:
